@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07110e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+<title>PHYSIQUE OS TITAN</title>
+</head>
+<body>
+<div class="app">
+<header><div><div class="eyebrow">PERSONAL PERFORMANCE SYSTEM</div><h1>PHYSIQUE <span>OS</span></h1></div><div class="avatar">T</div></header>
+<main>
+<section class="hero"><div class="eyebrow">YOUR COMMAND CENTRE</div><h2>Build your<br><span>stronger self.</span></h2><p id="welcome">Consistency is your competitive advantage.</p><div class="hero-row"><div><small>CURRENT WEIGHT</small><strong id="heroWeight">— kg</strong></div><div><small>GOAL WEIGHT</small><strong id="heroGoal">— kg</strong></div><button class="primary" onclick="showTab('profile')">Set profile</button></div></section>
+<section class="metrics">
+<div class="metric"><small>WORKOUTS</small><strong id="workoutCount">0</strong><span>This session</span></div>
+<div class="metric"><small>LOGGED MEALS</small><strong id="mealCount">0</strong><span>Entries</span></div>
+<div class="metric"><small>BODY LOGS</small><strong id="bodyCount">0</strong><span>Measurements</span></div>
+</section>
+<nav class="tabs">
+<button class="tab active" data-tab="home" onclick="showTab('home')">Overview</button>
+<button class="tab" data-tab="train" onclick="showTab('train')">Training</button>
+<button class="tab" data-tab="nutrition" onclick="showTab('nutrition')">Nutrition</button>
+<button class="tab" data-tab="body" onclick="showTab('body')">Body</button>
+<button class="tab" data-tab="profile" onclick="showTab('profile')">Profile</button>
+</nav>
+<section id="home" class="panel active">
+<div class="section-head"><div><div class="eyebrow">TODAY'S PLAN</div><h3>Training focus</h3></div><span class="pill">TITAN CORE</span></div>
+<div class="feature"><div><div class="eyebrow">SMART START</div><h3 id="todayTitle">Chest + Triceps</h3><p>Choose a session to see exercises, sets, reps and coaching cues.</p><button class="primary" onclick="showTab('train')">Open training <b>↗</b></button></div><div class="orb">✦</div></div>
+<div class="section-head"><div><div class="eyebrow">QUICK ACCESS</div><h3>Your systems</h3></div></div>
+<div class="quick-grid"><button onclick="showTab('train')"><b>＋</b><span>Log workout</span></button><button onclick="showTab('nutrition')"><b>＋</b><span>Log meal</span></button><button onclick="showTab('body')"><b>＋</b><span>Body check-in</span></button><button onclick="showTab('profile')"><b>⚙</b><span>Profile setup</span></button></div>
+<div class="note">Your information is stored on this device for now. Cloud accounts and sync will be added in a later stage. Export backups regularly.</div>
+</section>
+<section id="train" class="panel">
+<div class="eyebrow">TRAINING INTELLIGENCE</div><h3>Workout builder</h3>
+<label>Choose session<select id="split" onchange="renderPlan()"><option>Chest + Triceps</option><option>Back + Biceps</option><option>Legs + Core</option><option>Shoulders + Arms</option></select></label>
+<div id="plan" class="plan"></div>
+<h3 class="subhead">Log a set / exercise</h3>
+<div class="form-grid"><label>Date<input id="wDate" type="date"></label><label>Exercise<input id="wExercise" placeholder="e.g. Lat pulldown"></label><label>Sets<input id="wSets" type="number" min="1" value="3"></label><label>Reps<input id="wReps" type="number" min="1" value="10"></label><label>Load (kg)<input id="wLoad" type="number" min="0" step=".5" value="0"></label></div>
+<button class="primary wide" onclick="logWorkout()">Save workout</button><p id="wFeedback" class="feedback"></p><div id="workoutHistory"></div>
+</section>
+<section id="nutrition" class="panel">
+<div class="eyebrow">NUTRITION INTELLIGENCE</div><h3>Daily food log</h3><p class="muted">Add meals to track your daily calories and protein.</p>
+<div class="form-grid"><label>Date<input id="mDate" type="date"></label><label>Food / meal<input id="mFood" placeholder="e.g. 3 eggs + milk"></label><label>Calories<input id="mCalories" type="number" min="0"></label><label>Protein (g)<input id="mProtein" type="number" min="0"></label></div>
+<button class="primary wide" onclick="logMeal()">Add meal</button><div class="totals"><div><small>CALORIES LOGGED</small><strong id="calTotal">0</strong></div><div><small>PROTEIN LOGGED</small><strong id="proteinTotal">0 g</strong></div></div><div id="mealHistory"></div>
+</section>
+<section id="body" class="panel">
+<div class="eyebrow">BODY INTELLIGENCE</div><h3>Transformation log</h3><div class="form-grid"><label>Date<input id="bDate" type="date"></label><label>Weight (kg)<input id="bWeight" type="number" step=".1"></label><label>Chest (cm)<input id="bChest" type="number" step=".1"></label><label>Waist (cm)<input id="bWaist" type="number" step=".1"></label><label>Arm (cm)<input id="bArm" type="number" step=".1"></label><label>Shoulders (cm)<input id="bShoulders" type="number" step=".1"></label></div><button class="primary wide" onclick="logBody()">Save measurements</button><div id="bodyHistory"></div>
+</section>
+<section id="profile" class="panel">
+<div class="eyebrow">YOUR BASELINE</div><h3>Personal profile</h3><div class="form-grid"><label>Display name<input id="pName" placeholder="Your name"></label><label>Age<input id="pAge" type="number"></label><label>Height (cm)<input id="pHeight" type="number"></label><label>Current weight (kg)<input id="pWeight" type="number" step=".1"></label><label>Goal weight (kg)<input id="pGoal" type="number" step=".1"></label><label>Activity<select id="pActivity"><option>Light</option><option selected>Moderate</option><option>High</option></select></label></div><button class="primary wide" onclick="saveProfile()">Save profile</button>
+<h3 class="subhead">Data control</h3><p class="muted">Export a JSON backup to Files. Import it later to restore your data on this device.</p><div class="button-row"><button class="secondary" onclick="exportData()">Export backup</button><label class="file-button">Import backup<input type="file" accept="application/json" onchange="importData(event)" hidden></label></div><p id="backupFeedback" class="feedback"></p>
+</section>
+</main>
+<footer>PHYSIQUE OS TITAN <span>BUILD · TRACK · EVOLVE</span></footer>
+</div>
+<script src="app.js"></script>
+</body></html>
